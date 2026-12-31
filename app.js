@@ -324,7 +324,7 @@
       const { pipeline } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
       const extractor = await pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2", {
         dtype: "q8",
-        device: navigator.gpu ? "webgpu" : "wasm",
+        device: "wasm",
         progress_callback: progress => {
           if (progress.status === "progress" && progress.progress != null) {
             setAiStatus(`Downloading model · ${Math.round(progress.progress)}%`);
@@ -338,7 +338,7 @@
       return extractor;
     })().catch(error => {
       semanticModelPromise = null;
-      setAiStatus("Model unavailable · check your connection and try again");
+      setAiStatus(`Model error: ${error.message}`);
       throw error;
     });
     return semanticModelPromise;
