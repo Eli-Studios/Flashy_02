@@ -25,3 +25,8 @@ A local-first flashcard and study workspace. Open `index.html` in a browser; no 
 - `Esc` — close search, export, or navigation
 
 Workspace data is stored in `localStorage` on the current device. `styles.css` and `app.js` are the editable source files; `index.html` also contains inlined styles so the lightweight preview renders correctly.
+
+## Repository and hosting
+
+- Repository: https://github.com/Eli-Studios/Flashy_02
+- GitHub Pages: https://eli-studios.github.io/Flashy_02/
