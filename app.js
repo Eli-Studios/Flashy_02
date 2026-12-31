@@ -338,7 +338,8 @@
       return extractor;
     })().catch(error => {
       semanticModelPromise = null;
-      setAiStatus(`Model error: ${error.message}`);
+      console.error("Semantic model error", error);
+      setAiStatus("Model unavailable · check your connection and try again");
       throw error;
     });
     return semanticModelPromise;
@@ -376,7 +377,7 @@
       const output = await extractor([typed, card.answer], { pooling: "mean", normalize: true });
       const vectors = output.tolist();
       const similarity = cosineSimilarity(vectors[0], vectors[1]);
-      const verdict = similarity >= 0.65 ? "Correct" : similarity >= 0.45 ? "Partially correct" : "Incorrect";
+      const verdict = similarity >= 0.65 ? "Correct" : similarity >= 0.55 ? "Partially correct" : "Incorrect";
       $("#ai-result-label").textContent = verdict;
       $("#ai-similarity").textContent = `${Math.round(similarity * 100)}% semantic match`;
       $("#ai-result-copy").textContent = verdict === "Correct"
