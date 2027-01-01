@@ -113,19 +113,28 @@
 
   function normalizeState(saved, base) {
     const merged = { ...base, ...saved };
+    const mergeMissing = (savedItems, baseItems) => {
+      const items = Array.isArray(savedItems) ? [...savedItems] : [];
+      baseItems.forEach(baseItem => {
+        if (!items.some(item => item.id === baseItem.id)) items.push(baseItem);
+      });
+      return items;
+    };
     merged.folders = Array.isArray(saved.folders) && saved.folders.length ? saved.folders : base.folders;
-    merged.cards = Array.isArray(saved.cards) ? saved.cards : base.cards;
-    merged.notes = Array.isArray(saved.notes) ? saved.notes : base.notes;
-    merged.mindmaps = Array.isArray(saved.mindmaps)
+    merged.cards = mergeMissing(saved.cards, base.cards);
+    merged.notes = mergeMissing(saved.notes, base.notes);
+    const savedMaps = Array.isArray(saved.mindmaps)
       ? saved.mindmaps
       : saved.mindmap
         ? [{ ...saved.mindmap, id: saved.mindmap.id || "map-biology" }]
-        : base.mindmaps;
-    merged.canvases = Array.isArray(saved.canvases)
+        : [];
+    merged.mindmaps = mergeMissing(savedMaps, base.mindmaps);
+    const savedCanvases = Array.isArray(saved.canvases)
       ? saved.canvases
       : saved.handwriting
         ? [{ ...saved.handwriting, id: saved.handwriting.id || "canvas-biology", strokes: saved.handwriting.strokes || [], tags: saved.handwriting.tags || ["biology"] }]
-        : base.canvases;
+        : [];
+    merged.canvases = mergeMissing(savedCanvases, base.canvases);
     merged.exams = Array.isArray(saved.exams) ? saved.exams : base.exams;
     const matchedFolder = merged.folders.find(folder => folder.name === saved.project);
     merged.currentFolderId = saved.currentFolderId || matchedFolder?.id || "biology";
